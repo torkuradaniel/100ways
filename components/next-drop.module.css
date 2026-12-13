@@ -1,0 +1,116 @@
+.note {
+  position: relative;
+  width: min(100%, 302px);
+  padding: 20px 19px 14px;
+  color: var(--color-pen);
+  background: linear-gradient(122deg, #fff1a9, #fff3b5 65%, #faeaa3);
+  box-shadow: 0 1px 2px #59471829, 2px 6px 7px -4px #584b304f;
+  transform: rotate(-1.35deg);
+}
+
+.note::before {
+  content: "";
+  position: absolute;
+  width: 78px;
+  height: 20px;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2.3deg);
+  background: repeating-linear-gradient(96deg, #eee5c767 0 1px, #f6eed772 1px 4px), #e4d8b3b8;
+  clip-path: polygon(1% 0, 100% 2%, 98% 18%, 100% 33%, 98% 54%, 100% 75%, 98% 100%, 0 96%, 2% 76%, 0 58%, 2% 42%, 0 22%);
+}
+
+.top, .label, .form {
+  display: flex;
+  align-items: center;
+}
+
+.top {
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.label {
+  gap: 6px;
+  font: 500 21px/1.1 var(--font-hand);
+  transform: rotate(-1deg);
+}
+
+.label svg { color: var(--color-redpen); }
+
+.label, .teaser, .including, .countdown, .form button, .confirmation {
+  font-family: var(--font-hand);
+  font-variant-ligatures: common-ligatures contextual;
+}
+
+.countdown {
+  font-weight: 480;
+  font-size: 19px;
+  line-height: 1;
+  color: #595338;
+  white-space: nowrap;
+}
+
+.teaser {
+  margin: 7px 0 0;
+  font-size: 28px;
+  font-weight: 540;
+  line-height: 1.05;
+}
+
+.including {
+  margin: 1px 0 4px;
+  font: 17px/1.3 var(--font-reading, sans-serif);
+  color: #6b6041;
+}
+
+.form {
+  gap: 11px;
+  align-items: baseline;
+}
+
+.form input {
+  width: 0;
+  min-width: 0;
+  flex: 1;
+  min-height: 32px;
+  padding: 3px 1px;
+  border: 0;
+  border-bottom: 1px solid #938653a3;
+  border-radius: 0;
+  background: transparent;
+  font: 17px/1.3 var(--font-reading, sans-serif);
+  color: var(--color-pen);
+}
+
+.form input::placeholder { color: #695e40; }
+.form input:focus-visible, .form button:focus-visible {
+  outline: 2px solid var(--color-redpen);
+  outline-offset: 2px;
+}
+
+.form button {
+  flex: none;
+  min-height: 36px;
+  padding: 0 1px;
+  color: var(--color-redpen);
+  font-size: 23px;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.form button:hover { text-decoration: underline; }
+.form button:disabled { cursor: progress; opacity: .7; }
+.confirmation {
+  color: #365938;
+  padding: 5px 0 2px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.error {
+  margin-top: 6px;
+  color: #8d332d;
+  font: 16px/1.3 var(--font-reading, sans-serif);
+}
