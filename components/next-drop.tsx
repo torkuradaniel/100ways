@@ -1,24 +1,8 @@
 "use client";
 
 import { useEffect, useId, useState, type FormEvent } from "react";
-import { drops } from "@/lib/config";
+import { countdown, minutesUntilDrop } from "@/lib/drops";
 import styles from "./next-drop.module.css";
-
-function minutesUntilDrop() {
-  const now = new Date();
-  const next = new Date(now);
-  next.setUTCHours(drops.hourWAT - 1, 0, 0, 0); // Lagos is UTC+1.
-  let daysAhead = (drops.weekday - now.getUTCDay() + 7) % 7;
-  if (daysAhead === 0 && next <= now) daysAhead = 7;
-  next.setUTCDate(next.getUTCDate() + daysAhead);
-  return Math.ceil((next.getTime() - now.getTime()) / 60_000);
-}
-
-function countdown(minutes: number) {
-  const days = Math.floor(minutes / 1440);
-  const hours = Math.floor(minutes / 60) % 24;
-  return `${days}d ${hours}h ${String(minutes % 60).padStart(2, "0")}m`;
-}
 
 export function NextDrop({ size, teaser }: { size: number; teaser: string }) {
   const [minutes, setMinutes] = useState<number | null>(null);

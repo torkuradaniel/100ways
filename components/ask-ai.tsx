@@ -6,7 +6,7 @@ import { nigerianStates } from "@/lib/config";
 import { naira } from "@/lib/format";
 import { assistants, buildPlanPrompt } from "@/lib/prompt";
 import { Circled } from "@/components/pen";
-import styles from "@/app/ideas/[slug]/detail.module.css";
+import styles from "@/app/(notebook)/ideas/[slug]/detail.module.css";
 
 const extraSkills = ["selling", "social media", "cooking", "design", "driving", "teaching", "tech"];
 
@@ -72,7 +72,7 @@ export function AskAI({ idea }: { idea: Idea }) {
       <div className={styles.assistants} aria-label="Ask your AI">
         {assistants.map((assistant) => (
           <a key={assistant.id} href={assistant.url(prompt)} target="_blank" rel="noopener noreferrer">
-            {assistant.name} <span aria-hidden>↗</span>
+            {assistant.name}
           </a>
         ))}
       </div>

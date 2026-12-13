@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Idea } from "@/lib/types";
 import { naira, range } from "@/lib/format";
 import { Circled } from "@/components/pen";
-import styles from "@/app/ideas/[slug]/detail.module.css";
+import styles from "@/app/(notebook)/ideas/[slug]/detail.module.css";
 
 export function CapitalExplorer({ idea }: { idea: Idea }) {
   const [tierIndex, setTierIndex] = useState(0);

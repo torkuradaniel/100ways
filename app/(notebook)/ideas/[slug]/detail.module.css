@@ -180,3 +180,22 @@
   .costs dt { gap: .3rem; }
   .costs dd { font-size: 1.4rem; }
 }
+
+/* ---------- One hand ----------
+   Body at writing size on the ruled line, every label written rather than
+   printed, and ballpoint ink on the writing (not on the sticky note's paper). */
+.sheet { font-size: 19px; line-height: var(--line); }
+.sheet > :not(.memo), .memo > * { filter: url(#ballpoint); }
+.pageHead, .capital legend, .earnings dt, .annotation strong {
+  font: 400 19px/1.2 var(--font-hand);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.pageHead span { font-size: 19px; }
+.annotation { font-size: 19px; line-height: var(--line); }
+.annotation strong { display: inline; color: var(--color-redpen); }
+.memo p { font-size: 18px; line-height: 1.45; }
+.memo small { font-size: 15px; }
+.copy { font-size: 17px; }
+.related a span { font: 400 18px/1 var(--font-hand); }
+.annotation strong::after { content: " "; }

@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/caveat";
-import "@fontsource/patrick-hand";
+import "@fontsource/mynerve";
 import "./globals.css";
-import { NotebookHeader } from "@/components/notebook-header";
 import { paper, site } from "@/lib/config";
+import { paperScript } from "@/components/paper-switch";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -16,9 +15,12 @@ export const viewport: Viewport = { themeColor: "#263c34", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-paper={paper}>
+    // paperScript may change data-paper from the default before React loads.
+    <html lang="en" data-paper={paper} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: paperScript }} />
+      </head>
       <body>
-        <NotebookHeader />
         {children}
       </body>
     </html>

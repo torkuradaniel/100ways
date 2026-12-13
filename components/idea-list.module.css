@@ -155,8 +155,6 @@
   text-decoration: none;
 }
 
-.number::after { content: "."; }
-
 /* The same pen, held slightly differently each time down the page. */
 .entry:nth-child(3n + 1) .entryTitle { transform: rotate(-.55deg); }
 .entry:nth-child(3n + 2) .entryTitle { transform: rotate(.3deg); }
@@ -260,3 +258,39 @@
   .money { column-gap: 5px; }
   .number { right: calc(100% + 9px); font-size: 18px; }
 }
+
+/* ---------- Writing on the line ----------
+   Every block is a whole number of ruled lines, so the writing stays on the
+   rules all the way down. The rules separate entries; a blank line sits
+   between them. Offsets measured from screenshots: they drop each baseline
+   onto its rule, descenders hanging below. */
+.index { position: relative; top: 12px; filter: url(#ballpoint); }
+.header { min-height: calc(var(--line) * 2); }
+.title { font-size: 42px; line-height: calc(var(--line) * 2); letter-spacing: -.01em; }
+.filters { font-size: 19px; line-height: var(--line); }
+.filterRow { margin-top: 0; row-gap: 0; }
+.filterPhrase { display: inline-flex; align-items: baseline; gap: 6px; }
+.search { padding: 0; border: 0; background: none; gap: 8px; }
+.search input { min-height: var(--line); height: var(--line); padding: 0; }
+.search input::placeholder { color: #8a90b4; }
+.select { display: inline-flex; }
+.select select {
+  field-sizing: content;
+  min-height: var(--line);
+  height: var(--line);
+  padding: 0 20px 0 2px;
+  border: 0;
+  background: none;
+  color: var(--color-pen);
+  text-decoration: underline wavy #b23a2e70 1px;
+  text-underline-offset: 5px;
+}
+.entries { margin-top: var(--line); }
+.entry { padding-block: 0; }
+.entry + .entry { margin-top: var(--line); border-top: 0; }
+.entryTitle { position: relative; top: -2px; font-size: 29px; line-height: var(--line); letter-spacing: 0; }
+.hook, .money { margin-top: 0; font-size: 19px; line-height: var(--line); }
+.entry:nth-child(2n) .hook { color: var(--color-pencil); }
+.number { top: 2px; }
+.pagination { margin-top: var(--line); border-top: 0; }
+.pagination button { min-height: var(--line); }
